@@ -1,0 +1,14 @@
+
+<h1 class="bg-info text-white p-2">Post-card</h1>
+<div class="row" *ngIf="postsArr.length > 0; else noPost">
+    <div class="col-md-4 mb-5" *ngFor="let post of postsArr; trackBy : TrackByPostId">
+        <app-post-card [getPost]="post"></app-post-card>
+    </div>
+</div>
+
+<ng-template #noPost>
+    <p class="alert alert-info">
+        No Posts !!!
+    </p>
+</ng-template>
+
